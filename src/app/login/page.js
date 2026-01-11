@@ -11,15 +11,15 @@ const Page = () => {
   const [show, setShow] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [showErrorAlert, setShowErrorAlert] = useState(false);
-  const [ErrorMessage, setErrorMessage] = useState('')
+  const [ErrorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     try {
       const response = await axios.post("/api/users/login", { email });
-      console.log("res",response);
-      
+      console.log("res", response);
+
       if (response.data.success) {
         console.log("OTP Sent Successfully");
         setShowAlert(true);
@@ -30,16 +30,16 @@ const Page = () => {
     } catch (error) {
       console.error("Error fetching data:", error);
       setShowErrorAlert(true);
-      setErrorMessage("Authentication failed due to invalid credentials.");
+      let message = "Authentication failed due to invalid credentials.";
 
       if (error.response) {
-        ErrorMessage = error.response.data.error || ErrorMessage;
+        message = error.response.data.error || ErrorMessage;
       } else if (error.request) {
-        ErrorMessage = "Server connection failed";
+        message = "Server connection failed";
       } else {
-        ErrorMessage = error.message;
+        message = error.message;
       }
-
+      setErrorMessage(message);
     } finally {
       setIsLoading(false);
     }
@@ -47,7 +47,7 @@ const Page = () => {
 
   return (
     <div className="w-full h-screen flex justify-center items-center bg-gray-50">
-      {show && <VerifyForm data={{email}} />}
+      {show && <VerifyForm data={{ email }} />}
       {showAlert && (
         <Alert
           message="OTP Sent Successfully"
@@ -61,7 +61,7 @@ const Page = () => {
           message={ErrorMessage}
           type="error"
           duration={4000}
-          onClose={() => setShowAlert(false)}
+          onClose={() => setShowErrorAlert(false)}
         />
       )}
       <div className="bg-white rounded-lg shadow-sm p-8 w-96 border border-gray-200">
@@ -93,7 +93,10 @@ const Page = () => {
 
           <div className="text-center text-sm text-gray-600 mt-6 cursor-pointer">
             Don&apos;t have an account?{" "}
-            <Link href="/register" className="text-blue-600 hover:text-blue-800 font-medium">
+            <Link
+              href="/register"
+              className="text-blue-600 hover:text-blue-800 font-medium"
+            >
               Sign up
             </Link>
           </div>
