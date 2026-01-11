@@ -1,0 +1,18 @@
+[
+    {
+      "id": "minimalist",
+      "name": "Minimalist",
+      "image": "/assets/minimalism.webp"
+    },
+    {
+      "id": "modern",
+      "name": "Modern",
+      "image": "/assets/modern.jpg"
+    },
+    {
+      "id": "creative",
+      "name": "Creative",
+      "image": "/assets/creative.png"
+    }
+  ]
+  
